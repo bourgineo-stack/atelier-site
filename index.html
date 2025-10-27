@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouger Différemment - Atelier Mobilité Collaborative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23667eea" width="1200" height="800"/><path fill="%23764ba2" d="M0 0L1200 800H0V0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #FFD700;
+            color: #333;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #667eea;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            background: #f8f9fa;
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Colors for mobility types */
+        .color-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .car { background: #FFD700; }
+        .transport { background: #0047AB; }
+        .active { background: #FF00FF; }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: #ddd;
+            height: 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Bouger Différemment</div>
+            <nav>
+                <ul>
+                    <li><a href="#concept">Concept</a></li>
+                    <li><a href="#process">Déroulement</a></li>
+                    <li><a href="#benefits">Bénéfices</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bouger Différemment</h1>
+            <p>Révélez le potentiel de mobilité collaborative de votre organisation</p>
+            <a href="#contact" class="cta-button">Organiser un atelier</a>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept">
+        <h2 class="section-title">Le Concept</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p>Notre atelier transforme la mobilité quotidienne en expérience collaborative et visuelle. 
+               Grâce à une approche innovante mêlant technologie et interaction humaine, vos collaborateurs 
+               découvrent concrètement comment optimiser leurs déplacements ensemble.</p>
+            
+            <div class="color-legend">
+                <div class="color-item">
+                    <div class="color-dot car"></div>
+                    <span>Voiture</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-dot transport"></div>
+                    <span>Transport en commun</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-dot active"></div>
+                    <span>Vélo/Marche</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" style="background: #f8f9fa;">
+        <h2 class="section-title">Déroulement de l'Atelier</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Découverte</h3>
+                <p>Chaque participant scanne des QR codes pour révéler son réseau de voisins mobilité</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Positionnement</h3>
+                <p>Création d'une carte vivante dans l'espace de l'événement</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Simulation</h3>
+                <p>Déroulement des fils colorés pour matérialiser les trajets réels</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Solutions</h3>
+                <p>Tables rondes pour co-construire des solutions de mobilité durable</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <h2 class="section-title">Les Bénéfices</h2>
+        <div class="process-steps">
+            <div class="step">
+                <h3>🚗 Réduction des coûts</h3>
+                <p>Jusqu'à 30% d'économie sur les frais de transport</p>
+            </div>
+            <div class="step">
+                <h3>🌱 Impact écologique</h3>
+                <p>Réduction significative de l'empreinte carbone</p>
+            </div>
+            <div class="step">
+                <h3>👥 Cohésion d'équipe</h3>
+                <p>Renforcement des liens entre collaborateurs</p>
+            </div>
+            <div class="step">
+                <h3>💡 Innovation</h3>
+                <p>Approche créative pour résoudre des problèmes concrets</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section style="background: #f8f9fa;">
+        <h2 class="section-title">Galerie Visuelle</h2>
+        <div class="gallery">
+            <div class="gallery-item">[Vidéo IA - Simulation des trajets]</div>
+            <div class="gallery-item">[Photo - Réseau de fils colorés]</div>
+            <div class="gallery-item">[Photo - Discussions en tables rondes]</div>
+            <div class="gallery-item">[Photo - Vue aérienne drone]</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contactez-nous</h2>
+        <div class="contact-form">
+            <form>
+                <div class="form-group">
+                    <label for="name">Nom</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="organization">Organisation</label>
+                    <input type="text" id="organization" required>
+                </div>
+                <div class="form-group">
+                    <label for="participants">Nombre de participants estimé</label>
+                    <select id="participants">
+                        <option>10-30 personnes</option>
+                        <option>30-50 personnes</option>
+                        <option>50-100 personnes</option>
+                        <option>100+ personnes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Parlez-nous de votre projet..."></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="border: none; cursor: pointer;">Envoyer la demande</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Bouger Différemment - Tous droits réservés</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">Transformez vos défis de mobilité en opportunités collaboratives</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre demande ! Nous vous recontacterons très rapidement.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
